@@ -1,0 +1,13 @@
+{
+  "Fill Edges": "Ränder füllen",
+  "Fill empty edges": "Leere Ränder füllen",
+  "Fill the corners and edges that straightening, Transform or a lens correction leaves empty, with matching texture copied from the rest of the photo. The fill follows when you change the angle or the crop": "Füllt die Ecken und Ränder, die beim Ausrichten, durch Transformieren oder eine Objektivkorrektur leer bleiben, mit passender Struktur aus dem übrigen Foto. Die Füllung folgt, wenn Sie den Winkel oder den Zuschnitt ändern",
+  "Fill blank borders too": "Auch leere Rahmen füllen",
+  "Also fill pure black or white borders saved in the photo itself, such as the uneven edges of a panorama": "Füllt auch rein schwarze oder weiße Rahmen, die im Foto selbst gespeichert sind, etwa die ungleichmäßigen Ränder eines Panoramas",
+  "Try another": "Andere Füllung",
+  "Fill the edges a different way, copying from other parts of the photo": "Füllt die Ränder anders, mit Kopien aus anderen Teilen des Fotos",
+  "Filling the edges": "Ränder werden gefüllt",
+  "Fill Edges couldn't read this photo to fill it.": "Ränder füllen konnte dieses Foto nicht lesen, um es zu füllen.",
+  "This photo has no empty edges to fill. Turn off Constrain to image in Crop & Straighten to keep the corners a straighten leaves.": "Dieses Foto hat keine leeren Ränder zu füllen. Schalten Sie in „Freistellen und Ausrichten“ die Option „Auf Bild beschränken“ aus, um die Ecken zu behalten, die beim Ausrichten entstehen.",
+  "This photo has no empty edges or blank borders to fill.": "Dieses Foto hat keine leeren Ränder oder Rahmen zu füllen."
+}

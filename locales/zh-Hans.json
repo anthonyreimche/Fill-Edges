@@ -1,0 +1,13 @@
+{
+  "Fill Edges": "填充边缘",
+  "Fill empty edges": "填充空白边缘",
+  "Fill the corners and edges that straightening, Transform or a lens correction leaves empty, with matching texture copied from the rest of the photo. The fill follows when you change the angle or the crop": "用从照片其余部分复制的相配纹理，填充拉直、变换或镜头校正留下的空白边角。更改角度或裁剪时，填充会随之更新",
+  "Fill blank borders too": "同时填充空白边框",
+  "Also fill pure black or white borders saved in the photo itself, such as the uneven edges of a panorama": "同时填充照片文件中自带的纯黑或纯白边框，例如全景照片参差不齐的边缘",
+  "Try another": "换一种",
+  "Fill the edges a different way, copying from other parts of the photo": "换一种方式填充边缘，从照片的其他部分复制",
+  "Filling the edges": "正在填充边缘",
+  "Fill Edges couldn't read this photo to fill it.": "“填充边缘”无法读取这张照片，因此无法填充。",
+  "This photo has no empty edges to fill. Turn off Constrain to image in Crop & Straighten to keep the corners a straighten leaves.": "这张照片没有可填充的空白边缘。若要保留拉直后留下的边角，请在“裁剪和拉直”中关闭“限制在图像内”。",
+  "This photo has no empty edges or blank borders to fill.": "这张照片没有可填充的空白边缘或边框。"
+}

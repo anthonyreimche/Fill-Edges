@@ -1,0 +1,13 @@
+{
+  "Fill Edges": "Remplir les bords",
+  "Fill empty edges": "Remplir les bords vides",
+  "Fill the corners and edges that straightening, Transform or a lens correction leaves empty, with matching texture copied from the rest of the photo. The fill follows when you change the angle or the crop": "Remplit les coins et les bords laissés vides par un redressement, la Transformation ou une correction de l'objectif, avec une texture assortie copiée du reste de la photo. Le remplissage suit quand vous changez l'angle ou le recadrage",
+  "Fill blank borders too": "Remplir aussi les bordures vides",
+  "Also fill pure black or white borders saved in the photo itself, such as the uneven edges of a panorama": "Remplit aussi les bordures d'un noir ou d'un blanc pur enregistrées dans la photo elle-même, comme les bords irréguliers d'un panorama",
+  "Try another": "Essayer autrement",
+  "Fill the edges a different way, copying from other parts of the photo": "Remplit les bords d'une autre façon, en copiant d'autres parties de la photo",
+  "Filling the edges": "Remplissage des bords",
+  "Fill Edges couldn't read this photo to fill it.": "Remplir les bords n'a pas pu lire cette photo pour la remplir.",
+  "This photo has no empty edges to fill. Turn off Constrain to image in Crop & Straighten to keep the corners a straighten leaves.": "Cette photo n'a aucun bord vide à remplir. Désactivez Limiter à l'image dans Recadrage et redressement pour garder les coins laissés par un redressement.",
+  "This photo has no empty edges or blank borders to fill.": "Cette photo n'a ni bord vide ni bordure vide à remplir."
+}
