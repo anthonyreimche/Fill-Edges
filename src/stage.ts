@@ -18,7 +18,7 @@ export const placeStage: ProcessingStageContribution = {
   name: "Fill Edges",
   phase: "geometry",
   fillsFrame: true,
-  uniforms: [flag("on", "Fill empty edges"), flag("plain"), flag("allPlaces")],
+  uniforms: [flag("on", "Fill empty edges"), { ...flag("plain"), range: { min: 0, max: 2, step: 1 } }, flag("allPlaces")],
   dataKeys: [
     { key: "variation", glslType: "int", default: 0, range: { min: 0, max: VARIATIONS - 1, step: 1 }, label: "Variation" },
     { key: "borders", glslType: "int", default: 0, range: { min: 0, max: 1, step: 1 }, label: "Fill blank borders too" },

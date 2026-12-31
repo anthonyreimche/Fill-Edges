@@ -143,3 +143,27 @@ it("matches a copy to the light its new place has", () => {
   // The light is measured on a grid of 48 cells.
   expect(Math.abs(green(f, 4, 48) / green(without, 4, 48) - wanted)).toBeLessThan(0.004);
 });
+
+it("leaves a tool that draws by place out of the light it measures", () => {
+  const place: ProcessingStageContribution = { ...LENS, glsl: "if (lensOn > 0.5) lin *= 2.0 - clamp(slPlaceUv.x, 0.0, 1.0);" };
+  const read = { point: "stage-input", stage: PROBE_STAGE } as const;
+  const lens = { "test.lens.lensOn": 1 };
+  expect(lightOf(draw({ stages: [SHIFT, LENS], bag: measuringBag(lens, "light"), read }))).not.toBeNull();
+  expect(lightOf(draw({ stages: [SHIFT, place], bag: measuringBag(lens, "light"), read }))).toBeNull();
+});
+
+it("gives a blur's colour the gain the copy got ahead of it", () => {
+  const blur: ProcessingStageContribution = {
+    id: "test.blur",
+    name: "Blur",
+    phase: "scene-linear",
+    reads: "current",
+    glsl: "lin = stageResult;",
+    uniforms: [],
+    passes: [{ glsl: "c = c;" }],
+    edgeResult: { as: "colour", fade: 0 },
+  };
+  const plain = draw({ bag: onPatch(true) });
+  const blurred = draw({ bag: onPatch(true), stages: [SHIFT, blur] });
+  for (const y of [10, 48]) expect(green(blurred, 4, y)).toBeCloseTo(green(plain, 4, y), 2);
+});

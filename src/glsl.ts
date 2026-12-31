@@ -3,7 +3,7 @@
 
 import { RIM } from "./fill/levels";
 import { GAIN_TEXTURE, LIGHT_TEXTURE, MAP_TEXTURE } from "./params";
-import { FLAT, RAMP } from "./measure";
+import { FLAT, NOWHERE, RAMP } from "./measure";
 import { MARKER } from "./textures";
 
 // The four canvas pixels round a place, and the stretch most of it lies in: a
@@ -55,6 +55,10 @@ if (plain > 0.5) {
   // A measuring frame: the whole photo as it was recorded.
   slFilled = true;
   srcUv = vUv;
+  // For the light, no pixel lies anywhere in the photo: a tool that draws by
+  // place already carries on past the edge, so it mustn't be measured and
+  // given to the copies a second time.
+  if (plain > 1.5) slPlaceUv = vec2(${NOWHERE.toFixed(1)});
 } else if (allPlaces > 0.5) {
   // A measuring frame: every place drawn, so the light stage can say where it is.
   slFilled = true;
@@ -79,7 +83,12 @@ if (flat > 1.5) {
   lin = vec3(${FLAT.toFixed(2)});
 } else if (on > 0.5) {
   vec4 spot = feLookUp(slPlaceUv);
-  if (spot.a > 0.5) lin *= exp(spot.rgb);
+  if (spot.a > 0.5) {
+    // Also for a later stage that puts a colour of its own passes in place of
+    // lin, a blur's, which was made from the photo without this.
+    slFillGain = exp(spot.rgb);
+    lin *= slFillGain;
+  }
 }`;
 
 // The light's grid has a cell past each edge (textures.ts lightTexture).

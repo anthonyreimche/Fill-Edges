@@ -16,6 +16,7 @@ Each press is one undo step. Right-click the panel's header and choose **Reset t
 - The fill follows your edit. It stays as it is through a small change of angle and any crop, and is worked out again after a larger one. Healed spots are copied healed.
 - Your photo's own pixels aren't touched, but for the outermost few along an edge being filled (about 0.2 % of the photo's width), which a RAW decoder can only guess.
 - The copies are taken from the photo itself, so a RAW keeps its full range and every later edit reaches the fill as it does the photo: exposure, colour, noise reduction, sharpening and masks alike. A graduated mask carries on past the edge.
+- What you put on the photo carries on into a filled corner where you put it, and is never copied there: brush strokes, painted dodging and burning, a graduated filter, a light, a new sky or another photo laid over. Blurs and local contrast run on across the edge without a line. Update those extensions along with this one.
 - Exports match what you see, at the photo's full size.
 - Skies, water, grass, foliage, stone, tiles and plain walls fill well. A face, lettering or a one-off object cut by the edge can't be made up from the rest of the photo, and large corners may repeat something recognizable: try another fill, or crop a little tighter.
 - Paste Settings, Sync and presets carry the switches, never the fill: each photo is filled from itself. A virtual copy shares its original's fill where their edges are the same.

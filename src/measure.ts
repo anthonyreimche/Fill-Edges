@@ -24,6 +24,9 @@ export interface Rect {
 
 /** The grey the light is measured on. */
 export const FLAT = 0.18;
+/** Where every pixel is said to lie while the light is measured, across and
+ *  down: far from the photo. */
+export const NOWHERE = -1000;
 /** The ramp's greys, as powers of two, from its left side to its right. */
 export const RAMP = { from: -10, to: 4 } as const;
 

@@ -70,13 +70,13 @@ const NO_VARIANT = "none";
 /** What a measuring frame shows at the probe: where each pixel of the frame
  *  lies in the photo; the photo as it was recorded, whatever moves the frame;
  *  the same with every pixel one grey, so all that is left is what depends on
- *  the place; or a ramp of greys, for what the tone tools make of each. */
+ *  the place it was recorded at; or a ramp of greys, for what the tone tools make of each. */
 export type Measure = "places" | "photo" | "light" | "ramp";
 
 const SWITCHES: Readonly<Record<Measure, Record<string, number>>> = {
   places: { [PARAM.places]: 1, [PARAM.allPlaces]: 1 },
   photo: { [PARAM.plain]: 1 },
-  light: { [PARAM.plain]: 1, [PARAM.flat]: 1 },
+  light: { [PARAM.plain]: 2, [PARAM.flat]: 1 },
   ramp: { [PARAM.plain]: 1, [PARAM.flat]: 2 },
 };
 
