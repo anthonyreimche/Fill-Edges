@@ -1,9 +1,14 @@
 {
   "id": "fill-edges",
   "name": "Fill Edges",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Fills the empty corners and edges that straightening, Transform or a lens correction leaves, and the blank borders of a panorama, with matching texture from the rest of the photo, so you can keep the whole frame instead of cropping them away. It follows the angle and the crop, matches in exports, and works on your computer without an AI model.",
   "icon": "https://cdn.jsdelivr.net/gh/anthonyreimche/Fill-Edges@main/media/icon-2.jpg",
+  "screenshots": [
+    "https://cdn.jsdelivr.net/gh/anthonyreimche/Fill-Edges@main/media/still.webp",
+    "https://cdn.jsdelivr.net/gh/anthonyreimche/Fill-Edges@main/media/clip-corners.webp",
+    "https://cdn.jsdelivr.net/gh/anthonyreimche/Fill-Edges@main/media/panel.webp"
+  ],
   "author": "Anthony Reimche",
   "main": "dist/index.js",
   "license": "GPL-3.0-or-later",

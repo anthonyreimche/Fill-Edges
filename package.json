@@ -1,7 +1,7 @@
 {
   "name": "safelight-fill-edges",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Fill Edges extension for Safelight: fills the empty edges a straighten, a perspective or lens correction or a panorama leaves, from the rest of the photo.",
   "type": "module",
   "scripts": {

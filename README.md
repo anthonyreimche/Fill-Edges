@@ -11,6 +11,8 @@ A Safelight extension that fills the empty corners and edges left when you strai
 
 Each press is one undo step. Right-click the panel's header and choose **Reset to defaults** to turn it all off.
 
+![A photo of two dolphins has been turned level, which leaves its corners black; one switch fills them with sea.](media/clip-corners.webp)
+
 ## Things to know
 
 - The fill follows your edit. It stays as it is through a small change of angle and any crop, and is worked out again after a larger one. Healed spots are copied healed.
