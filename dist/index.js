@@ -1319,25 +1319,28 @@ var At = class {
 			return;
 		}
 		let n = this.keyOf(t);
-		if (this.shown?.key === n) return;
+		if (this.shown?.key === n) {
+			this.setStatus(this.shown.status);
+			return;
+		}
 		this.shown?.textures.map || this.host.forget(e), this.setStatus("working");
 		let r = () => this.host.openPhotoId() === e;
 		try {
 			let i = await this.texturesFor(e, t, r);
 			if (!r()) return;
-			this.shown = {
-				photoId: e,
-				key: n,
-				textures: i
-			}, this.host.setTextures(e, i), this.setStatus(i.map ? "filled" : "nothing");
+			this.show(e, n, i, i.map ? "filled" : "nothing");
 		} catch (t) {
 			if (!r()) return;
-			this.shown = {
-				photoId: e,
-				key: n,
-				textures: J
-			}, this.host.setTextures(e, null), this.setStatus("failed"), console.warn("[Fill Edges]", t);
+			this.show(e, n, null, "failed"), console.warn("[Fill Edges]", t);
 		}
+	}
+	show(e, t, n, r) {
+		this.shown = {
+			photoId: e,
+			key: t,
+			textures: n ?? J,
+			status: r
+		}, this.host.setTextures(e, n), this.setStatus(r);
 	}
 }, X, Z;
 function Mt(e) {

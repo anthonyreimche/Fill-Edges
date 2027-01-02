@@ -151,6 +151,26 @@ describe("the open photo's fill", () => {
     warn.mockRestore();
   });
 
+  it("is as it was when it is switched off and on again with nothing changed", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const filled = rig({ id: "a", look: look({ straighten: 1 }) });
+    const nothing = rig({ id: "a", look: look() });
+    const failed = rig({ id: "a", look: look({ straighten: 1 }) });
+    failed.probe.mockResolvedValue(null);
+    for (const [r, status] of [[filled, "filled"], [nothing, "nothing"], [failed, "failed"]] as const) {
+      const on = r.state.look;
+      await r.controller.syncOpen();
+      r.state.look = { ...on, paramBag: {} };
+      await r.controller.syncOpen();
+      expect(r.controller.status()).toBe("off");
+      r.state.look = on;
+      await r.controller.syncOpen();
+      expect(r.controller.status()).toBe(status);
+    }
+    expect(filled.make).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
   it("lets go of a photo's textures once another opens", async () => {
     const r = rig({ id: "a", look: look({ straighten: 1 }) });
     await r.controller.syncOpen();

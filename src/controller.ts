@@ -104,8 +104,9 @@ export class FillController {
   private readonly making = new Shared<Fill | null>();
   private readonly resolving = new Shared<Textures>();
   private readonly listeners = new Set<() => void>();
-  /** The open photo's textures as last set, and what they were made from. */
-  private shown: { photoId: string; key: string; textures: Textures } | null = null;
+  /** The open photo's textures as last set, what they were made from and how
+   *  that went. */
+  private shown: { photoId: string; key: string; textures: Textures; status: Status } | null = null;
   private state: Status = "off";
   private version = 0;
   private last: Promise<unknown> = Promise.resolve();
@@ -327,7 +328,10 @@ export class FillController {
       return;
     }
     const key = this.keyOf(look);
-    if (this.shown?.key === key) return;
+    if (this.shown?.key === key) {
+      this.setStatus(this.shown.status);
+      return;
+    }
     // Core doesn't ask again for a photo that had nothing to fill.
     if (!this.shown?.textures.map) this.host.forget(id);
     this.setStatus("working");
@@ -335,15 +339,17 @@ export class FillController {
     try {
       const made = await this.texturesFor(id, look, still);
       if (!still()) return;
-      this.shown = { photoId: id, key, textures: made };
-      this.host.setTextures(id, made);
-      this.setStatus(made.map ? "filled" : "nothing");
+      this.show(id, key, made, made.map ? "filled" : "nothing");
     } catch (e) {
       if (!still()) return;
-      this.shown = { photoId: id, key, textures: NONE };
-      this.host.setTextures(id, null);
-      this.setStatus("failed");
+      this.show(id, key, null, "failed");
       console.warn("[Fill Edges]", e);
     }
+  }
+
+  private show(photoId: string, key: string, textures: Textures | null, status: Status): void {
+    this.shown = { photoId, key, textures: textures ?? NONE, status };
+    this.host.setTextures(photoId, textures);
+    this.setStatus(status);
   }
 }
